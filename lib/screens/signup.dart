@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
+import 'login.dart';
 
 class Signup extends StatefulWidget {
   const Signup({super.key});
@@ -136,15 +137,29 @@ class _SignupState extends State<Signup> {
                 ),
         
                 const SizedBox(height: 20),
-        
-                TextButton(
-                  onPressed: Get.back,
-                  child: const Text(
-                    "Already have an account? Log in",
-                    style: TextStyle(
-                      color: Color(0xFF3455CC),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      "Already have an account?",
+                      style: TextStyle(fontSize: 15),
                     ),
-                  ),
+                    TextButton(
+                      onPressed: () {
+                        Get.to(
+                              () => const Login(),
+                          arguments: email,
+                        );
+                      },
+                      child: const Text(
+                        "Log in",
+                        style: TextStyle(
+                          color: Color(0xFF3455CC),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

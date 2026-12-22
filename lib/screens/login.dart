@@ -313,13 +313,23 @@ class _LoginState extends State<Login> {
                                     fit: BoxFit.cover,
                                   ),
                                 ),
-                                const Expanded(
-                                  child: Text(
-                                    "Continue with Google",
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
+                                Expanded(
+                                  child: TextButton(
+                                    onPressed: () async {
+                                    final userCredential =
+                                    await AuthService().signInWithGoogle();
+                                      if (userCredential != null) {
+                                        Get.offAll(() => Homepage());
+                                      }
+                                    },
+
+                                    child: Text(
+                                      "Continue with Google",
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
                                   ),
                                 ),

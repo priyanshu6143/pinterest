@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'signup.dart';
 import 'homepage.dart';
+import '../auth_service.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
@@ -69,14 +70,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
                 height: 80,
                 child: Row(
                   children: [
-                    ClipOval(
-                      child: Image.asset(
-                        "assets/google.png",
-                        height: 25,
-                        width: 25,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
                     const Expanded(
                       child: Center(
                         child: Text(
@@ -88,65 +81,11 @@ class _PasswordScreenState extends State<PasswordScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 48),
                   ],
                 ),
               ),
 
               const SizedBox(height: 10),
-
-              SizedBox(
-                height: 50,
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: () {},
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(
-                      color: Color(0xFF999999),
-                      width: 1.5,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      ClipOval(
-                        child: Image.asset(
-                          "assets/google.png",
-                          height: 30,
-                          width: 30,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      const Expanded(
-                        child: Text(
-                          "Log in with Google",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 35),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              const Text(
-                "Or",
-                style: TextStyle(
-                  fontSize: 20,
-                  color: Colors.grey,
-                ),
-              ),
-
-              const SizedBox(height: 20),
 
               Container(
                 width: double.infinity,
@@ -262,6 +201,65 @@ class _PasswordScreenState extends State<PasswordScreen> {
                   ),
                 ),
               ),
+              const SizedBox(height: 20),
+
+              const Text(
+                "Or",
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Colors.grey,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              SizedBox(
+                height: 50,
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {},
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(
+                      color: Color(0xFF999999),
+                      width: 1.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      ClipOval(
+                        child: Image.asset(
+                          "assets/google.png",
+                          height: 30,
+                          width: 30,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Expanded(
+                        child: TextButton(
+                          onPressed: () async {
+                            final userCredential =
+                            await AuthService().signInWithGoogle();
+                          },
+                          child: Text(
+                            "Log in with Google",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 35),
+                    ],
+                  ),
+                ),
+              ),
+
               const SizedBox(height: 20),
 
               Row(
