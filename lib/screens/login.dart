@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'auth_service.dart';
+import '../auth_service.dart';
 import 'homepage.dart';
 import 'package:get/get.dart';
 import 'password_screen.dart';
@@ -42,7 +42,7 @@ class _LoginState extends State<Login> {
     );
   }
 
-  signIn() async {
+  Future<void> signIn() async {
     if (!formKey.currentState!.validate()) {
       return;
     }
@@ -60,15 +60,16 @@ class _LoginState extends State<Login> {
         );
       }
       if (!mounted) return;
+      print("Login Successful!");
 
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const Homepage(),
+          builder: (context) => Homepage(),
         ),
       );
     } on FirebaseAuthException
-    catch (e) {
+    {
       String message = "Something went wrong";
 
       if (!mounted) return;

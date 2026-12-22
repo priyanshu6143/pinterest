@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'signup.dart';
+import 'homepage.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
@@ -37,10 +38,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
       password: password.text,
     );
 
-    Get.snackbar(
-      "Success",
-      "Login successful!",
-    );
+    Get.to(() => Homepage());
 
     setState(() {
       isLoading = false;
