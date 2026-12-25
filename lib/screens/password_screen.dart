@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'signup.dart';
 import 'homepage.dart';
-import '../auth_service.dart';
+import '../services/auth_service.dart';
 
 class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});

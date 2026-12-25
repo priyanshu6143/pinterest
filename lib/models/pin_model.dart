@@ -1,12 +1,22 @@
-
+import '../services/pin_service.dart';
 class PinModel{
-  String image;
+  String imageUrl;
   String title;
   String description;
 
   PinModel({
-    required this.image,
+    required this.imageUrl,
     required this.title,
     required this.description,
   });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'imageUrl': imageUrl,
+      'title': title,
+      'description': description,
+    };
+  }
+
+
 }

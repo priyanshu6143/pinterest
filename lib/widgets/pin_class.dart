@@ -21,7 +21,7 @@ class PinCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.asset(
-            pin.image,
+            pin.imageUrl,
             width: double.infinity,
             fit: BoxFit.cover,
           ),

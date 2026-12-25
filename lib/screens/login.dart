@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../auth_service.dart';
+import '../services/auth_service.dart';
 import 'homepage.dart';
 import 'package:get/get.dart';
 import 'password_screen.dart';
